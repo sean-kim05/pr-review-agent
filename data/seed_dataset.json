@@ -1,0 +1,30 @@
+[
+  {
+    "pr_id": "seed-buggy-mutable-list",
+    "label": "buggy",
+    "bug_line": 1,
+    "raw_diff": "diff --git a/cart.py b/cart.py\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/cart.py\n@@ -0,0 +1,3 @@\n+def add_item(item, bucket=[]):\n+    bucket.append(item)\n+    return bucket\n"
+  },
+  {
+    "pr_id": "seed-buggy-mutable-dict",
+    "label": "buggy",
+    "bug_line": 1,
+    "raw_diff": "diff --git a/registry.py b/registry.py\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/registry.py\n@@ -0,0 +1,3 @@\n+def register(name, store={}):\n+    store[name] = True\n+    return store\n"
+  },
+  {
+    "pr_id": "seed-buggy-index-error",
+    "label": "buggy",
+    "bug_line": 3,
+    "raw_diff": "diff --git a/stats.py b/stats.py\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/stats.py\n@@ -0,0 +1,5 @@\n+def average(nums):\n+    total = 0\n+    for i in range(len(nums) + 1):\n+        total += nums[i]\n+    return total / len(nums)\n"
+  },
+  {
+    "pr_id": "seed-clean-add",
+    "label": "clean",
+    "raw_diff": "diff --git a/mathutil.py b/mathutil.py\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/mathutil.py\n@@ -0,0 +1,2 @@\n+def add(a, b):\n+    return a + b\n"
+  },
+  {
+    "pr_id": "seed-clean-default-none",
+    "label": "clean",
+    "raw_diff": "diff --git a/basket.py b/basket.py\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/basket.py\n@@ -0,0 +1,5 @@\n+def add_item(item, bucket=None):\n+    if bucket is None:\n+        bucket = []\n+    bucket.append(item)\n+    return bucket\n"
+  }
+]
