@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pr-review-agent"
+version = "0.1.0"
+description = "A GitHub PR review agent combining deterministic static analysis (ruff/semgrep/ast) with Claude LLM reasoning, measured by an eval harness."
+readme = "README.md"
+# Target runtime is 3.12 (see README); >=3.11 is allowed so local dev works on
+# whatever interpreter is handy. The Docker deploy image pins 3.12.
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "PyGithub>=2.3",
+    "anthropic>=0.40",
+    "semgrep>=1.50; platform_system != 'Windows'",
+    "ruff>=0.4",
+    "unidiff>=0.7",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
