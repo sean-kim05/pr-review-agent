@@ -28,7 +28,10 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from dotenv import load_dotenv
 from github import Github
+
+load_dotenv()  # pick up GITHUB_TOKEN from a local .env if present
 
 
 def fetch_diff(diff_url: str, token: str | None) -> str:

@@ -17,11 +17,13 @@ import hmac
 import logging
 import os
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException, Request
 
 from core import review_diff
 from server import github_client
 
+load_dotenv()  # read GITHUB_* / ANTHROPIC_API_KEY from a local .env if present
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 

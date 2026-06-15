@@ -21,8 +21,12 @@ import json
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from core import review_diff
 from eval.metrics import format_report, score
+
+load_dotenv()  # pick up ANTHROPIC_API_KEY from a local .env if present
 
 DEFAULT_DATASET = Path(__file__).resolve().parents[2] / "data" / "seed_dataset.json"
 
